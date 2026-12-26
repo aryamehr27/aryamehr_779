@@ -22,49 +22,58 @@
       });
     }
 
-    // ===== ۲. هدر سه‌بخشی (منو چپ، عنوان وسط، رنگ و زبان راست) =====
-   var header = document.querySelector('.top-bar');
-if (header) {
-  header.innerHTML =
-    '<button type="button" class="icon-btn" id="menuBtn" aria-label="منو">☰</button>' +
-    '<a href="index.html" class="brand-title" style="position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); white-space:nowrap; margin:0; padding:0; line-height:1; display:inline-flex; align-items:center;">طراحی سایت آریامهر<span class="dot">•</span></a>' +
-    '<div class="header-controls">' +
-      '<button type="button" id="themeBtn" class="icon-btn" aria-label="تغییر رنگ">🎨</button>' +
-      '<button type="button" id="langBtn" class="icon-btn" aria-label="تغییر زبان">🌐</button>' +
-    '</div>';
-}
+    // ===== ۲. هدر یکدست =====
+    var header = document.querySelector('.top-bar');
+    if (header) {
+      header.innerHTML =
+        '<button type="button" class="icon-btn" id="menuBtn" aria-label="منو">☰</button>' +
+        '<a href="index.html" class="brand-title">طراحی سایت آریامهر<span class="dot">•</span></a>' +
+        '<div class="header-controls">' +
+          '<button type="button" id="themeBtn" class="icon-btn" aria-label="تغییر رنگ">' +
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">' +
+              '<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2.5-1 2.5-2.3 0-.7-.3-1.3-.7-1.8-.4-.5-.3-1.2.3-1.6.5-.3 1-.5 1.7-.5h1.2c2.3 0 4-1.8 4-4C20.9 6.8 16.9 3 12 3z"></path>' +
+              '<circle cx="7.5" cy="10.5" r="1"></circle>' +
+              '<circle cx="10.5" cy="7.5" r="1"></circle>' +
+              '<circle cx="14.5" cy="7.5" r="1"></circle>' +
+            '</svg>' +
+          '</button>' +
+            '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">' +
+              '<circle cx="12" cy="12" r="10"></circle>' +
+              '<path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"></path>' +
+            '</svg>' +
+          '</button>' +
+        '</div>';
+    }
 
-  // ===== ۳. اتصال منوی کشویی =====
-var drawer = document.getElementById('sideDrawer');
-var backdrop = document.getElementById('menuBackdrop');
+    // ===== ۳. منوی کشویی =====
+    var drawer = document.getElementById('sideDrawer');
+    var backdrop = document.getElementById('menuBackdrop');
 
-function setMenuState(open) {
-  if (!drawer) return;
-  drawer.classList.toggle('is-open', open);
-  drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
-  drawer.style.setProperty('display', open ? 'flex' : 'none', 'important');
-  if (backdrop) backdrop.hidden = !open;
-}
+    function setMenuState(open) {
+      if (!drawer) return;
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+      drawer.style.setProperty('display', open ? 'flex' : 'none', 'important');
+      if (backdrop) backdrop.hidden = !open;
+    }
 
-document.addEventListener('click', function (e) {
-  if (e.target.closest('#menuBtn')) {
-    e.preventDefault();
-    setMenuState(!(drawer && drawer.classList.contains('is-open')));
-    return;
-  }
-  if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) {
-    e.preventDefault();
-    setMenuState(false);
-  }
-});
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('#menuBtn')) {
+        e.preventDefault();
+        setMenuState(!(drawer && drawer.classList.contains('is-open')));
+        return;
+      }
+      if (e.target.closest('#menuClose') || (backdrop && e.target === backdrop)) {
+        e.preventDefault();
+        setMenuState(false);
+      }
+    });
 
-setMenuState(false);
-    // ===== ۴. نوار پایین ۵ آیتمی (اگر نبود بساز / اگر ناقص بود کامل کن) =====
+    // ===== ۴. نوار پایین =====
     var bottomNav = document.querySelector('nav.bottom-nav');
     if (!bottomNav) {
       bottomNav = document.createElement('nav');
       bottomNav.className = 'bottom-nav';
-      bottomNav.setAttribute('aria-label', 'ناوبری پایین');
       document.body.appendChild(bottomNav);
     }
 
@@ -85,7 +94,6 @@ setMenuState(false);
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"></path></svg>' +
       '<span>تماس</span></a>';
 
-    // فعال کردن آیتم درست بر اساس نام صفحه فعلی
     var page = location.pathname.split('/').pop() || 'index.html';
     bottomNav.querySelectorAll('.nav-item').forEach(function (item) {
       var href = item.getAttribute('href') || '';
@@ -131,11 +139,7 @@ setMenuState(false);
 
         item.style.setProperty('background-image', 'none', 'important');
         item.style.setProperty('box-shadow', 'none', 'important');
-        item.style.setProperty(
-          'background',
-          isActive ? hexToRgba(brand, 0.14) : 'transparent',
-          'important'
-        );
+        item.style.setProperty('background', isActive ? hexToRgba(brand, 0.14) : 'transparent', 'important');
         item.style.setProperty('color', isActive ? brand : '#4b5563', 'important');
 
         var span = item.querySelector('span');
@@ -163,7 +167,7 @@ setMenuState(false);
 
     setBrandColor(localStorage.getItem('siteColor') || '#ff5100');
 
-    // ===== ۶. منوی انتخاب رنگ =====
+    // ===== ۶. منوی رنگ =====
     var themeBtn = document.getElementById('themeBtn');
     if (themeBtn && !document.getElementById('colorPalette')) {
       var palette = document.createElement('div');
@@ -197,33 +201,134 @@ setMenuState(false);
       });
     }
 
-    // ===== ۷. تغییر زبان =====
+    // ===== ۷. سیستم ترجمه =====
     var translations = {
       fa: {
-        home: 'صفحه اصلی', packages: 'پکیج‌ها', process: 'مراحل کار',
-        about: 'درباره ما', contact: 'تماس',
+        home: 'صفحه اصلی', packages: 'پکیج‌ها', process: 'مراحل کار', about: 'درباره ما', contact: 'تماس',
         brand: 'طراحی سایت آریامهر',
-        heroTitle: 'سایت موبایل‌محور، سریع و جذاب',
-        heroDesc: 'طراحی اختصاصی برای معرفی خدمات و جذب مشتری واقعی',
-        btnPackages: 'مشاهده پکیج‌ها',
-        btnConsult: 'مشاوره رایگان',
+        slide1H: 'سایت موبایل‌محور، سریع و جذاب',
+        slide1P: 'طراحی اختصاصی برای معرفی خدمات و جذب مشتری واقعی',
+        slide1B: 'مشاهده پکیج‌ها',
+        slide2H: 'تحویل سریع، از 20 میلیون تومان',
+        slide2P: 'سایت سبک با دکمه‌های مستقیم تماس و پیام‌رسان',
+        slide2B: 'مشاوره رایگان',
+        slide3H: 'طراحی چندصفحه‌ای با پنل مدیریت',
+        slide3P: 'مناسب کسب‌وکارهایی که می‌خواهند خودشان محتوا را مدیریت کنند',
+        slide3B: 'مشاهده خدمات',
         contactTitle: 'ارتباط مستقیم و مشاوره فوری',
         callDirect: 'تماس مستقیم', eitaa: 'ایتا', telegram: 'تلگرام', rubika: 'روبیکا',
-        footerCta: 'ثبت سفارش و مشاوره رایگان'
+        callBtn: 'تماس بگیرید', seePackages: 'مشاهده پکیج‌ها',
+        footerCta: 'ثبت سفارش و مشاوره رایگان',
+        backHome: '‹ بازگشت',
+        backTop: '↑ بازگشت به بالا'
       },
       en: {
-        home: 'Home', packages: 'Packages', process: 'Process',
-        about: 'About Us', contact: 'Contact',
+        home: 'Home', packages: 'Packages', process: 'Process', about: 'About Us', contact: 'Contact',
         brand: 'Aryamehr Web Design',
-        heroTitle: 'Fast, Mobile-First & Attractive Website',
-        heroDesc: 'Custom design to present services & attract real customers',
-        btnPackages: 'View Packages',
-        btnConsult: 'Free Consultation',
+        slide1H: 'Fast, Mobile-First & Attractive Website',
+        slide1P: 'Custom design to present your services and attract real customers',
+        slide1B: 'View Packages',
+        slide2H: 'Fast Delivery, from 10M Tomans',
+        slide2P: 'Light website with direct call & messaging buttons',
+        slide2B: 'Free Consultation',
+        slide3H: 'Multi-page Design with Admin Panel',
+        slide3P: 'For businesses that want to manage their own content',
+        slide3B: 'View Services',
         contactTitle: 'Direct Contact & Fast Consultation',
         callDirect: 'Direct Call', eitaa: 'Eitaa', telegram: 'Telegram', rubika: 'Rubika',
-        footerCta: 'Order & Free Consultation'
+        callBtn: 'Call Now', seePackages: 'View Packages',
+        footerCta: 'Order & Free Consultation',
+        backHome: '‹ Back',
+        backTop: '↑ Back to Top'
       }
     };
+
+    // دیکشنری صفحات فرعی
+    function applySubPage(l) {
+      var pageName = location.pathname.split('/').pop() || 'index.html';
+      var data = subDict[pageName] && subDict[pageName][l];
+      if (!data) return;
+
+      var h1 = document.querySelector('.hero-card h1');
+      var heroP = document.querySelector('.hero-card p');
+      if (h1 && data.h1) h1.textContent = data.h1;
+      if (heroP && data.p) heroP.textContent = data.p;
+
+      if (data.h2) {
+        var heads = document.querySelectorAll('.article-body h2, .about-card h2, .business-card h2');
+        data.h2.forEach(function (txt, i) { if (heads[i]) heads[i].textContent = txt; });
+      }
+
+      if (data.ps) {
+        var paras = document.querySelectorAll('.article-body p, .about-card p');
+        data.ps.forEach(function (txt, i) { if (paras[i]) paras[i].textContent = txt; });
+      }
+
+      if (data.list) {
+        var lis = document.querySelectorAll('.guide-list li');
+        data.list.forEach(function (txt, i) { if (lis[i]) lis[i].textContent = txt; });
+      }
+
+      if (data.quick) {
+        var qh3 = document.querySelector('.quick-call-card h3');
+        if (qh3) qh3.textContent = data.quick;
+      }
+
+      if (data.formTitle) {
+        var ft = document.querySelector('.business-card h2');
+        if (ft) ft.textContent = data.formTitle;
+      }
+
+      if (data.formDesc) {
+        var fd = document.querySelector('.business-card p');
+        if (fd) fd.textContent = data.formDesc;
+      }
+
+      if (data.placeholders) {
+        var inputs = document.querySelectorAll('.contact-form input, .contact-form textarea');
+        data.placeholders.forEach(function (ph, i) { if (inputs[i]) inputs[i].placeholder = ph; });
+      }
+
+      if (data.options) {
+        var select = document.querySelector('.contact-form select');
+        if (select) {
+          var opts = select.querySelectorAll('option');
+          data.options.forEach(function (txt, i) { if (opts[i]) opts[i].textContent = txt; });
+        }
+      }
+
+      if (data.submit) {
+        var submit = document.querySelector('.contact-form button[type="submit"]');
+        if (submit) submit.textContent = data.submit;
+      }
+
+      if (data.sectionTitle) {
+        var allH2 = document.querySelectorAll('.business-card h2');
+        if (allH2[0]) allH2[0].textContent = data.sectionTitle;
+        var allP = document.querySelectorAll('.business-card p');
+        if (allP[0]) allP[0].textContent = data.sectionDesc;
+      }
+
+      if (data.badges) {
+        var badges = document.querySelectorAll('.pkg-badge');
+        data.badges.forEach(function (txt, i) { if (badges[i]) badges[i].textContent = txt; });
+      }
+      if (data.titles) {
+        var titles = document.querySelectorAll('.pkg-card h3');
+        data.titles.forEach(function (txt, i) { if (titles[i]) titles[i].textContent = txt; });
+      }
+      if (data.descs) {
+        var descs = document.querySelectorAll('.pkg-desc');
+        data.descs.forEach(function (txt, i) { if (descs[i]) descs[i].textContent = txt; });
+      }
+      if (data.prices) {
+        var prices = document.querySelectorAll('.pkg-price');
+        data.prices.forEach(function (txt, i) { if (prices[i]) prices[i].textContent = txt; });
+      }
+      if (data.btn) {
+        document.querySelectorAll('.pkg-card .btn-orange').forEach(function (b) { b.textContent = data.btn; });
+      }
+    }
 
     var lang = localStorage.getItem('siteLang') || 'fa';
 
@@ -249,43 +354,57 @@ setMenuState(false);
         if (href.indexOf('contact') !== -1) span.textContent = t.contact;
       });
 
-      var slide1 = document.querySelector('.slide-1');
-      if (slide1) {
-        var h2 = slide1.querySelector('h2');
-        var p = slide1.querySelector('p');
-        var a = slide1.querySelector('.slide-btn');
-        if (h2) h2.textContent = t.heroTitle;
-        if (p) p.textContent = t.heroDesc;
-        if (a) a.textContent = t.btnPackages;
+      var s1 = document.querySelector('.slide-1');
+      if (s1) {
+        var h = s1.querySelector('h2'); if (h) h.textContent = t.slide1H;
+        var p = s1.querySelector('p'); if (p) p.textContent = t.slide1P;
+        var b = s1.querySelector('.slide-btn'); if (b) b.textContent = t.slide1B;
+      }
+      var s2 = document.querySelector('.slide-2');
+      if (s2) {
+        var h2 = s2.querySelector('h2'); if (h2) h2.textContent = t.slide2H;
+        var p2 = s2.querySelector('p'); if (p2) p2.textContent = t.slide2P;
+        var b2 = s2.querySelector('.slide-btn'); if (b2) b2.textContent = t.slide2B;
+      }
+      var s3 = document.querySelector('.slide-3');
+      if (s3) {
+        var h3 = s3.querySelector('h2'); if (h3) h3.textContent = t.slide3H;
+        var p3 = s3.querySelector('p'); if (p3) p3.textContent = t.slide3P;
+        var b3 = s3.querySelector('.slide-btn'); if (b3) b3.textContent = t.slide3B;
       }
 
-      var slide2 = document.querySelector('.slide-2');
-      if (slide2) {
-        var h2b = slide2.querySelector('h2');
-        var pb = slide2.querySelector('p');
-        var ab = slide2.querySelector('.slide-btn');
-        if (h2b) h2b.textContent = 'Fast Delivery, from 10M Tomans';
-        if (pb) pb.textContent = 'Light website with direct call & messaging buttons';
-        if (ab) ab.textContent = t.btnConsult;
-      }
-
-      var contactBox = document.getElementById('contact-box');
-      if (contactBox) {
-        var h3 = contactBox.querySelector('h3');
-        if (h3) h3.textContent = t.contactTitle;
-        contactBox.querySelectorAll('a.btn-orange').forEach(function (a) {
+      var cb = document.getElementById('contact-box');
+      if (cb) {
+        var h = cb.querySelector('h3'); if (h) h.textContent = t.contactTitle;
+        cb.querySelectorAll('a.btn-orange').forEach(function (a) {
           var txt = a.textContent.trim();
-          if (txt.indexOf('تماس') !== -1) a.textContent = t.callDirect;
-          if (txt.indexOf('ایتا') !== -1) a.textContent = t.eitaa;
-          if (txt.indexOf('تلگرام') !== -1) a.textContent = t.telegram;
-          if (txt.indexOf('روبیکا') !== -1) a.textContent = t.rubika;
+          if (txt.indexOf('تماس') !== -1 || txt.indexOf('Direct Call') !== -1) a.textContent = t.callDirect;
+          if (txt.indexOf('ایتا') !== -1 || txt.indexOf('Eitaa') !== -1) a.textContent = t.eitaa;
+          if (txt.indexOf('تلگرام') !== -1 || txt.indexOf('Telegram') !== -1) a.textContent = t.telegram;
+          if (txt.indexOf('روبیکا') !== -1 || txt.indexOf('Rubika') !== -1) a.textContent = t.rubika;
         });
       }
 
-      var footerCta = document.querySelector('.footer-cta');
-      if (footerCta) footerCta.textContent = t.footerCta;
+      var callBtn = document.querySelector('.btn-call');
+      if (callBtn) callBtn.textContent = t.callBtn;
+      var seePackages = document.querySelector('.brand-btns .btn-link');
+      if (seePackages) seePackages.textContent = t.seePackages;
+
+      var fcta = document.querySelector('.footer-cta');
+      if (fcta) fcta.textContent = t.footerCta;
+
+      var backBtn = document.querySelector('.back-home-btn');
+      if (backBtn) backBtn.textContent = t.backHome;
+
+      var backTop = document.getElementById('backToTop');
+      if (backTop) backTop.innerText = t.backTop;
+
+      applySubPage(l);
     }
 
+    applyLanguage(lang);
+
+    // ===== ۸. اتصال دکمه زبان =====
     var langBtn = document.getElementById('langBtn');
     if (langBtn) {
       langBtn.addEventListener('click', function () {
@@ -294,7 +413,6 @@ setMenuState(false);
         applyLanguage(lang);
       });
     }
-    applyLanguage(lang);
   }
 
   if (document.readyState === 'loading') {
@@ -302,4 +420,15 @@ setMenuState(false);
   } else {
     init();
   }
+})();
+// غیرفعال کردن موقت دکمه زبان
+(function () {
+  var langBtn = document.getElementById('langBtn');
+  if (langBtn) {
+    langBtn.style.display = 'none';
+    langBtn.disabled = true;
+  }
+  localStorage.setItem('siteLang', 'fa');
+  document.documentElement.lang = 'fa';
+  document.documentElement.dir = 'rtl';
 })();

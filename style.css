@@ -1896,3 +1896,14 @@ nav.bottom-nav a.nav-item.is-active svg * {
   cursor: pointer !important;
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25) !important;
 }
+/* آیکون‌های سیاه‌وسفید هدر */
+.header-controls .icon-btn {
+  color: #374151 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+.header-controls .icon-btn svg {
+  stroke: currentColor !important;
+  color: inherit !important;
+}
