@@ -1988,3 +1988,608 @@ body {
 .packages-scroll::-webkit-scrollbar {
   display: none !important;
 }
+/* ===== تم شب (Dark Mode) ===== */
+body.dark-mode {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --card: #1e293b;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --border: #334155;
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .business-card,
+body.dark-mode .article-body,
+body.dark-mode .brand-box,
+body.dark-mode .quick-call-card,
+body.dark-mode .toc-card,
+body.dark-mode .about-card,
+body.dark-mode .pkg-card {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode .top-bar,
+body.dark-mode nav.bottom-nav {
+  background: rgba(30, 41, 59, 0.85) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-mode .brand-title,
+body.dark-mode .section-head h2,
+body.dark-mode .section-head h3,
+body.dark-mode .pkg-card h3,
+body.dark-mode .pkg-price,
+body.dark-mode .guide-card h2,
+body.dark-mode .article-body h2,
+body.dark-mode .about-card h2 {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode p,
+body.dark-mode .pkg-desc,
+body.dark-mode .footer-desc,
+body.dark-mode .drawer-desc {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .site-footer {
+  background: #0b1220 !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode .fade-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(15, 23, 42, 1) 20%,
+    rgba(15, 23, 42, 0.85) 55%,
+    rgba(15, 23, 42, 0) 100%
+  ) !important;
+}
+
+body.dark-mode .hero-card {
+  background: #0b1220 !important;
+}
+
+body.dark-mode .toc-card {
+  border-color: #475569 !important;
+}
+
+body.dark-mode .nav-item {
+  color: #94a3b8 !important;
+}
+
+body.dark-mode .nav-item.active {
+  color: var(--brand) !important;
+}
+.palette-dark-btn {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 50% !important;
+  border: 2px solid #fff !important;
+  background: #1e293b !important;
+  color: #fff !important;
+  font-size: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  filter: grayscale(100%) !important;
+}
+body.dark-mode,
+body.dark-mode * {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode li,
+body.dark-mode .pkg-desc,
+body.dark-mode .drawer-desc,
+body.dark-mode .footer-desc,
+body.dark-mode .meta-row {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode a {
+  color: #93c5fd !important;
+}
+
+body.dark-mode .btn-orange,
+body.dark-mode .btn-orange * {
+  color: #ffffff !important;
+}
+
+body.dark-mode .brand-title .dot {
+  color: var(--brand) !important;
+}
+/* ===== دارک‌مود برای نوار پایین ===== */
+body.dark-mode nav.bottom-nav {
+  background: rgba(15, 23, 42, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item span {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item svg,
+body.dark-mode nav.bottom-nav .nav-item svg * {
+  stroke: #cbd5e1 !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item.active,
+body.dark-mode nav.bottom-nav .nav-item.is-active {
+  background: rgba(255, 81, 0, 0.2) !important;
+  color: var(--brand) !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item.active span,
+body.dark-mode nav.bottom-nav .nav-item.is-active span {
+  color: var(--brand) !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item.active svg,
+body.dark-mode nav.bottom-nav .nav-item.is-active svg,
+body.dark-mode nav.bottom-nav .nav-item.active svg *,
+body.dark-mode nav.bottom-nav .nav-item.is-active svg * {
+  stroke: var(--brand) !important;
+}
+
+/* ===== دارک‌مود برای منوی کشویی ===== */
+body.dark-mode aside.side-drawer {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-head strong {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-close {
+  background: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-desc {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: #cbd5e1 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-links a {
+  background: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-links a::after {
+  color: var(--brand) !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-info-box {
+  background: rgba(255, 81, 0, 0.12) !important;
+  border-color: rgba(255, 81, 0, 0.25) !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-info-title {
+  color: #fdba74 !important;
+}
+
+body.dark-mode aside.side-drawer .drawer-info-list {
+  color: #e2e8f0 !important;
+}
+
+/* پس‌زمینه تیره پشت منو (backdrop) */
+body.dark-mode .menu-backdrop {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+/* ===== منوی رنگ در حالت شب ===== */
+body.dark-mode .color-palette {
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6) !important;
+}
+
+body.dark-mode .color-palette button {
+  border: 2px solid #334155 !important;
+}
+/* دکمه مشاهده در حالت شب */
+body.dark-mode .see-all {
+  background: rgba(255, 81, 0, 0.18) !important;
+  color: #ff8a4c !important;
+  border: 1px solid rgba(255, 81, 0, 0.3) !important;
+}
+
+body.dark-mode .see-all span {
+  color: #ff8a4c !important;
+}
+
+body.dark-mode .see-all:hover {
+  background: rgba(255, 81, 0, 0.28) !important;
+}
+body.dark-mode nav.bottom-nav,
+html body nav.bottom-nav {
+  background: rgba(15, 23, 42, 0.92) !important;
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+/* حذف هر رنگ نارنجی باقی‌مانده از آیتم‌های نوار پایین در شب */
+body.dark-mode nav.bottom-nav .nav-item {
+  background: transparent !important;
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item.active,
+body.dark-mode nav.bottom-nav .nav-item.is-active {
+  background: rgba(255, 81, 0, 0.2) !important;
+  color: #ff8a4c !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item span,
+body.dark-mode nav.bottom-nav .nav-item.active span,
+body.dark-mode nav.bottom-nav .nav-item.is-active span {
+  color: #ff8a4c !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item svg,
+body.dark-mode nav.bottom-nav .nav-item svg * {
+  stroke: #cbd5e1 !important;
+}
+
+body.dark-mode nav.bottom-nav .nav-item.active svg,
+body.dark-mode nav.bottom-nav .nav-item.is-active svg,
+body.dark-mode nav.bottom-nav .nav-item.active svg *,
+body.dark-mode nav.bottom-nav .nav-item.is-active svg * {
+  stroke: #ff8a4c !important;
+}
+/* متن شب/روز کنار دکمه ماه در پالت رنگ */
+#darkBtn {
+  position: relative !important;
+}
+
+#darkBtn::after {
+  content: "شب";
+  position: absolute;
+  left: -38px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+
+/* وقتی حالت روز است */
+body:not(.dark-mode) #darkBtn::after {
+  content: "روز";
+  color: #334155;
+}
+/* ظرف کپسولی برای دکمه شب/روز در ردیف آخر پالت رنگ */
+#darkBtn {
+  grid-column: 1 / -1 !important; /* کشیدن به عرض کل پالت */
+  width: 100% !important;
+  height: 34px !important;
+  border-radius: 999px !important; /* بیضی/کپسولی */
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #f1f5f9 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  filter: none !important;
+  position: relative !important;
+  padding: 0 10px !important;
+}
+
+/* آیکون ماه/خورشید داخل کپسول */
+#darkBtn svg,
+#darkBtn .dark-icon {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+}
+
+/* متن شب / روز داخل کپسول */
+#darkBtn::after {
+  content: "روز";
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #e2e8f0 !important;
+  position: static !important; /* به‌جای مطلق، کنار آیکون */
+  transform: none !important;
+  left: auto !important;
+  top: auto !important;
+}
+
+/* وقتی حالت شب فعال است */
+body.dark-mode #darkBtn::after {
+  content: "شب";
+}
+
+/* در حالت روز، رنگ کپسول روشن‌تر */
+body:not(.dark-mode) #darkBtn {
+  background: rgba(15, 23, 42, 0.08) !important;
+  border-color: rgba(15, 23, 42, 0.2) !important;
+  color: #111827 !important;
+}
+
+body:not(.dark-mode) #darkBtn::after {
+  color: #111827 !important;
+}/* دکمه‌های مشاهده در حالت روز و شب، هم‌رنگ با برند */
+.see-all,
+body.dark-mode .see-all {
+  background: color-mix(in srgb, var(--brand) 14%, transparent) !important;
+  color: var(--brand) !important;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent) !important;
+}
+
+.see-all span,
+body.dark-mode .see-all span {
+  color: var(--brand) !important;
+}
+
+.see-all:hover,
+body.dark-mode .see-all:hover {
+  background: color-mix(in srgb, var(--brand) 24%, transparent) !important;
+}
+/* برچسب‌های پکیج هم‌رنگ برند در حالت روز و شب */
+.pkg-badge,
+body.dark-mode .pkg-badge {
+  background: color-mix(in srgb, var(--brand) 15%, transparent) !important;
+  color: var(--brand) !important;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent) !important;
+}
+/* نور دکمه بازگشت هم‌رنگ برند */
+.back-home-btn,
+body.dark-mode .back-home-btn {
+  background: var(--brand) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 16px var(--brand-border, rgba(255, 81, 0, 0.35)) !important;
+}
+/* بنر بالای همه صفحات هم‌رنگ بنر صفحه اصلی (دورنگ با رنگ برند) */
+.hero-card {
+  background: linear-gradient(
+    135deg,
+    #141c2b 0%,
+    var(--brand) 100%
+  ) !important;
+  color: #ffffff !important;
+  border-radius: 22px !important;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.25) !important;
+}
+
+.hero-card h1 {
+  color: #ffffff !important;
+}
+
+.hero-card p {
+  color: #e5e7eb !important;
+}
+
+/* در حالت شب، کمی تیره‌تر و هماهنگ */
+body.dark-mode .hero-card {
+  background: linear-gradient(
+    135deg,
+    #0b1220 0%,
+    color-mix(in srgb, var(--brand) 65%, #0b1220) 100%
+  ) !important;
+}
+/* ===== نوار پایین در حالت شب دقیقاً مثل نوار بالا ===== */
+html body.dark-mode nav.bottom-nav {
+  background: rgba(15, 23, 42, 0.92) !important;
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+
+/* آیتم‌های نوار پایین در شب */
+html body.dark-mode nav.bottom-nav .nav-item {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #cbd5e1 !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item span {
+  color: #cbd5e1 !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item svg,
+html body.dark-mode nav.bottom-nav .nav-item svg * {
+  stroke: #cbd5e1 !important;
+  color: #cbd5e1 !important;
+}
+
+/* آیتم فعال در شب: نیمه‌شفاف از رنگ برند */
+html body.dark-mode nav.bottom-nav .nav-item.active,
+html body.dark-mode nav.bottom-nav .nav-item.is-active,
+html body.dark-mode nav.bottom-nav .nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--brand) 22%, transparent) !important;
+  color: var(--brand) !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item.active span,
+html body.dark-mode nav.bottom-nav .nav-item.is-active span {
+  color: var(--brand) !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item.active svg,
+html body.dark-mode nav.bottom-nav .nav-item.is-active svg,
+html body.dark-mode nav.bottom-nav .nav-item.active svg *,
+html body.dark-mode nav.bottom-nav .nav-item.is-active svg * {
+  stroke: var(--brand) !important;
+}
+/* ===== نوار پایین در حالت شب دقیقاً مثل نوار بالا ===== */
+html body.dark-mode nav.bottom-nav {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  border-radius: 20px !important;
+  background: rgba(15, 23, 42, 0.72) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  padding: 6px !important;
+  transform: none !important;
+}
+
+/* حذف خط بالای نوار در شب */
+html body.dark-mode nav.bottom-nav {
+  border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+}
+
+/* آیتم‌ها در شب */
+html body.dark-mode nav.bottom-nav .nav-item {
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  color: #cbd5e1 !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item.active,
+html body.dark-mode nav.bottom-nav .nav-item.is-active {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: var(--brand) !important;
+  border-radius: 14px !important;
+}
+html body nav.bottom-nav {
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  border-radius: 20px !important;
+}
+/* نوار پایین در حالت شب/روز مثل نوار بالا: کپسولی، با فاصله از لبه‌ها */
+html body nav.bottom-nav {
+  position: fixed !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: 10px !important;
+  width: auto !important;
+  max-width: none !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28) !important;
+  padding: 6px !important;
+  transform: none !important;
+}
+
+/* روز: شیشه‌ای روشن */
+html body:not(.dark-mode) nav.bottom-nav {
+  background: rgba(255, 255, 255, 0.45) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border-color: rgba(255, 255, 255, 0.6) !important;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14) !important;
+}
+
+/* شب: شیشه‌ای تیره مثل هدر بالا */
+html body.dark-mode nav.bottom-nav {
+  background: rgba(15, 23, 42, 0.72) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+/* ===== نوار بالا دقیقاً مثل نوار پایین در حالت شب ===== */
+html body.dark-mode .top-bar {
+  background: rgba(15, 23, 42, 0.72) !important;
+  background-color: rgba(15, 23, 42, 0.72) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+  border-radius: 20px !important;
+}
+:root {
+  --nav-dark-bg: rgba(15, 23, 42, 0.72);
+  --nav-light-bg: rgba(255, 255, 255, 0.45);
+}
+
+html body.dark-mode .top-bar,
+html body.dark-mode nav.bottom-nav {
+  background: var(--nav-dark-bg) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+html body:not(.dark-mode) .top-bar,
+html body:not(.dark-mode) nav.bottom-nav {
+  background: var(--nav-light-bg) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.6) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+}
+/* نوشته‌ها و آیکون‌های نوار پایین در حالت شب سفید */
+html body.dark-mode nav.bottom-nav .nav-item,
+html body.dark-mode nav.bottom-nav .nav-item span {
+  color: #ffffff !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item svg,
+html body.dark-mode nav.bottom-nav .nav-item svg * {
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* آیتم فعال در شب: هم‌رنگ برند (مثل دکمه‌های سبز/آبی) */
+html body.dark-mode nav.bottom-nav .nav-item.active,
+html body.dark-mode nav.bottom-nav .nav-item.is-active,
+html body.dark-mode nav.bottom-nav .nav-item[aria-current="page"] {
+  background: color-mix(in srgb, var(--brand) 22%, transparent) !important;
+  color: var(--brand) !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item.active span,
+html body.dark-mode nav.bottom-nav .nav-item.is-active span {
+  color: var(--brand) !important;
+}
+
+html body.dark-mode nav.bottom-nav .nav-item.active svg,
+html body.dark-mode nav.bottom-nav .nav-item.is-active svg,
+html body.dark-mode nav.bottom-nav .nav-item.active svg *,
+html body.dark-mode nav.bottom-nav .nav-item.is-active svg * {
+  stroke: var(--brand) !important;
+}
