@@ -1,3 +1,9 @@
+var savedColor = localStorage.getItem('siteColor');
+if (savedColor) {
+  document.documentElement.style.setProperty('--brand', savedColor);
+  document.documentElement.style.setProperty('--orange-1', savedColor);
+  document.documentElement.style.setProperty('--orange-2', savedColor);
+}
 (function () {
   function init() {
     // ===== ۱. دکمه بازگشت به بالا =====
@@ -41,7 +47,7 @@
               '<circle cx="12" cy="12" r="10"></circle>' +
               '<path d="M2 12h20M12 2c3 3 3 17 0 20M12 2c-3 3-3 17 0 20"></path>' +
             '</svg>' +
-          '</button>' +
+          '</button>'
         '</div>';
     }
 
@@ -126,10 +132,24 @@
         localStorage.getItem('siteColor') ||
         '#ff5100';
 
-      nav.style.setProperty('background', 'rgba(255,255,255,0.45)', 'important');
-      nav.style.setProperty('background-image', 'none', 'important');
-      nav.style.setProperty('border', '1px solid rgba(255,255,255,0.6)', 'important');
-      nav.style.setProperty('box-shadow', '0 10px 30px rgba(15,23,42,0.14)', 'important');
+        var isDark = document.body.classList.contains('dark-mode');
+
+  nav.style.setProperty(
+    'background',
+    isDark ? 'rgba(15, 23, 42, 0.72)' : 'rgba(255, 255, 255, 0.45)',
+    'important'
+  );
+  nav.style.setProperty('background-image', 'none', 'important');
+  nav.style.setProperty(
+    'border',
+    isDark ? '1px solid rgba(255,255,255,0.18)' : '1px solid rgba(255,255,255,0.6)',
+    'important'
+  );
+  nav.style.setProperty(
+    'box-shadow',
+    isDark ? '0 10px 28px rgba(0,0,0,0.45)' : '0 10px 30px rgba(15,23,42,0.14)',
+    'important'
+  );
 
       nav.querySelectorAll('.nav-item').forEach(function (item) {
         var isActive =
@@ -140,15 +160,17 @@
         item.style.setProperty('background-image', 'none', 'important');
         item.style.setProperty('box-shadow', 'none', 'important');
         item.style.setProperty('background', isActive ? hexToRgba(brand, 0.14) : 'transparent', 'important');
-        item.style.setProperty('color', isActive ? brand : '#4b5563', 'important');
+        item.style.setProperty('color', isActive ? brand : '#ffffff', '#4b5563', 'important');
 
         var span = item.querySelector('span');
-        if (span) span.style.setProperty('color', isActive ? brand : '#4b5563', 'important');
+        if (span) span.style.setProperty('color', isActive ? brand : '#ffffff', '#4b5563', 'important');
 
         item.querySelectorAll('svg, svg *').forEach(function (node) {
-          node.style.setProperty('stroke', isActive ? brand : '#4b5563', 'important');
+          node.style.setProperty('stroke', isActive ? brand : '#ffffff', '#4b5563', 'important');
+
         });
       });
+      window.applyBottomNavColors = applyBottomNavColors;
     }
 
     function setBrandColor(color) {
@@ -159,7 +181,9 @@
       var r = parseInt(color.slice(1, 3), 16);
       var g = parseInt(color.slice(3, 5), 16);
       var b = parseInt(color.slice(5, 7), 16);
-      document.documentElement.style.setProperty('--orange-shadow', 'rgba(' + r + ',' + g + ',' + b + ',0.28)');
+      document.documentElement.style.setProperty('--brand-soft', 'rgba(' + r + ',' + g + ',' + b + ',0.14)');
+      document.documentElement.style.setProperty('--brand-border', 'rgba(' + r + ',' + g + ',' + b + ',0.3)');
+
       localStorage.setItem('siteColor', color);
 
       applyBottomNavColors();
@@ -173,13 +197,14 @@
       var palette = document.createElement('div');
       palette.className = 'color-palette';
       palette.id = 'colorPalette';
-      palette.innerHTML =
-        '<button data-color="#ff5100" style="background:#ff5100"></button>' +
-        '<button data-color="#2563eb" style="background:#2563eb"></button>' +
-        '<button data-color="#16a34a" style="background:#16a34a"></button>' +
-        '<button data-color="#7c3aed" style="background:#7c3aed"></button>' +
-        '<button data-color="#db2777" style="background:#db2777"></button>' +
-        '<button data-color="#f59e0b" style="background:#f59e0b"></button>';
+        palette.innerHTML =
+  '<button data-color="#ff5100" style="background:#ff5100"></button>' +
+  '<button data-color="#2563eb" style="background:#2563eb"></button>' +
+  '<button data-color="#16a34a" style="background:#16a34a"></button>' +
+  '<button data-color="#7c3aed" style="background:#7c3aed"></button>' +
+  '<button data-color="#db2777" style="background:#db2777"></button>' +
+  '<button data-color="#f59e0b" style="background:#f59e0b"></button>' +
+  '<button type="button" id="darkBtn" class="palette-dark-btn" aria-label="تم شب">🌙</button>';
       document.body.appendChild(palette);
 
       themeBtn.addEventListener('click', function (e) {
@@ -479,4 +504,40 @@ function initPackagesAutoScroll() {
 }
 
 initPackagesAutoScroll();
+
+(function () {
+  function applyTheme(mode) {
+    if (mode === 'dark') document.body.classList.add('dark-mode');
+    else document.body.classList.remove('dark-mode');
+
+    var btn = document.getElementById('darkBtn');
+    if (btn) btn.textContent = (mode === 'dark') ? '☀️' : '🌙';
+
+    var savedColor = localStorage.getItem('siteColor') || '#ff5100';
+    document.documentElement.style.setProperty('--brand', savedColor);
+    document.documentElement.style.setProperty('--orange-1', savedColor);
+    document.documentElement.style.setProperty('--orange-2', savedColor);
+
+    var r = parseInt(savedColor.slice(1, 3), 16);
+    var g = parseInt(savedColor.slice(3, 5), 16);
+    var b = parseInt(savedColor.slice(5, 7), 16);
+    document.documentElement.style.setProperty('--brand-soft', 'rgba(' + r + ',' + g + ',' + b + ',0.14)');
+    document.documentElement.style.setProperty('--brand-border', 'rgba(' + r + ',' + g + ',' + b + ',0.3)');
+    document.documentElement.style.setProperty('--brand-shadow', 'rgba(' + r + ',' + g + ',' + b + ',0.4)');
+    if (window.applyBottomNavColors) {
+      window.applyBottomNavColors();
+  }
+  }
+  // حالت پیش‌فرض همیشه روز است (اگر چیزی ذخیره نشده باشد)
+  var savedTheme = localStorage.getItem('siteTheme');
+  applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#darkBtn')) return;
+    e.preventDefault();
+    var next = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+    localStorage.setItem('siteTheme', next);
+    applyTheme(next);
+  });
+})();
 })();
