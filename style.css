@@ -1907,3 +1907,84 @@ nav.bottom-nav a.nav-item.is-active svg * {
   stroke: currentColor !important;
   color: inherit !important;
 }
+/* حذف هایلایت آبی/سبز لمسی در موبایل */
+html, body, a, button, .nav-item, .btn-orange, .see-all, .btn-call {
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+.nav-item:focus,
+.nav-item:active,
+.btn-orange:focus,
+.btn-orange:active,
+a:focus,
+button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
+}
+
+.nav-item:focus-visible,
+.btn-orange:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand, #ff5100) !important;
+  outline-offset: 2px !important;
+}
+/* بهینه‌سازی برای روانی و کاهش لگ */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  text-rendering: optimizeSpeed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* کاهش سنگینی بلور (blur) در موبایل */
+@media (max-width: 768px) {
+  .top-bar {
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  nav.bottom-nav {
+    -webkit-backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+}
+
+/* غیرفعال کردن انیمیشن‌های سنگین برای کاربرانی که کاهش حرکت خواسته‌اند */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* بهبود عملکرد اسلایدر و محوها */
+.hero-slider .slide {
+  will-change: opacity, transform;
+}
+.fade-overlay {
+  will-change: opacity;
+}
+.packages-scroll {
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+  padding-bottom: 30px !important;
+  touch-action: pan-y !important;
+}
+.packages-scroll::-webkit-scrollbar {
+  display: none !important;
+}

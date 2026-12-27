@@ -216,8 +216,8 @@
         slide3P: 'مناسب کسب‌وکارهایی که می‌خواهند خودشان محتوا را مدیریت کنند',
         slide3B: 'مشاهده خدمات',
         contactTitle: 'ارتباط مستقیم و مشاوره فوری',
-        callDirect: 'تماس مستقیم', eitaa: 'ایتا', telegram: 'تلگرام', rubika: 'روبیکا',
-        callBtn: 'تماس بگیرید', seePackages: 'مشاهده پکیج‌ها',
+        callDirect: 'پیام دهید', eitaa: 'ایتا', telegram: 'تلگرام', rubika: 'روبیکا',
+        callBtn: 'پیام دهید', seePackages: 'مشاهده پکیج‌ها',
         footerCta: 'ثبت سفارش و مشاوره رایگان',
         backHome: '‹ بازگشت',
         backTop: '↑ بازگشت به بالا'
@@ -431,4 +431,52 @@
   localStorage.setItem('siteLang', 'fa');
   document.documentElement.lang = 'fa';
   document.documentElement.dir = 'rtl';
+  // ===== اسکرول خودکار پکیج‌ها =====
+function initPackagesAutoScroll() {
+  var box = document.getElementById('packagesScroll') || document.querySelector('.packages-scroll');
+  if (!box) return;
+
+  // اگر اسکرول‌پذیر نیست، ارتفاعش را محدود کن تا اسکرول ایجاد شود
+  if (box.scrollHeight <= box.clientHeight) {
+    box.style.setProperty('max-height', '240px', 'important');
+    box.style.setProperty('overflow-y', 'auto', 'important');
+  }
+
+  var direction = 1;
+  var pausedUntil = 0;
+  var lastTime = 0;
+
+  function loop(time) {
+    if (!lastTime) lastTime = time;
+    var delta = time - lastTime;
+    lastTime = time;
+
+    if (Date.now() > pausedUntil) {
+      var maxScroll = box.scrollHeight - box.clientHeight;
+      if (maxScroll > 2) {
+        var move = (25 * delta) / 1000;
+        box.scrollTop += direction * move;
+
+        if (box.scrollTop >= maxScroll - 1) {
+          box.scrollTop = maxScroll;
+          direction = -1;
+        } else if (box.scrollTop <= 1) {
+          box.scrollTop = 0;
+          direction = 1;
+        }
+      }
+    }
+    requestAnimationFrame(loop);
+  }
+
+  ['wheel', 'touchstart', 'touchmove', 'mousedown'].forEach(function (ev) {
+    box.addEventListener(ev, function () {
+      pausedUntil = Date.now() + 3000;
+    }, { passive: true });
+  });
+
+  requestAnimationFrame(loop);
+}
+
+initPackagesAutoScroll();
 })();
