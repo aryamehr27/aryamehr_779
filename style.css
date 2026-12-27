@@ -2593,3 +2593,32 @@ html body.dark-mode nav.bottom-nav .nav-item.active svg *,
 html body.dark-mode nav.bottom-nav .nav-item.is-active svg * {
   stroke: var(--brand) !important;
 }
+/* جابه‌جایی آیکون چت Crisp به بالاتر از نوار پایین */
+.crisp-client .cc-1xry .cc-unoo,
+.crisp-client .cc-1xry .cc-unoo.cc-1xry {
+  bottom: 96px !important;
+}
+@media (max-width: 768px) {
+  .crisp-client .cc-1xry .cc-unoo {
+    bottom: 96px !important;
+  }
+}
+#crisp-chatbox > div > a {
+  bottom: 96px !important;
+}
+/* بالاتر بردن آیکون چت Crisp از نوار پایین */
+#crisp-chatbox > div > a {
+  bottom: 96px !important;
+}
+
+/* اگر نسخه جدید Crisp از کلاس‌های دیگر استفاده می‌کند */
+.crisp-client .cc-1xry .cc-unoo {
+  bottom: 96px !important;
+}
+
+@media (max-width: 768px) {
+  #crisp-chatbox > div > a,
+  .crisp-client .cc-1xry .cc-unoo {
+    bottom: 96px !important;
+  }
+}

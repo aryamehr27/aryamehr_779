@@ -541,3 +541,41 @@ initPackagesAutoScroll();
   });
 })();
 })();
+// ===== چت آنلاین Crisp =====
+(function () {
+  window.$crisp = window.$crisp || [];
+  window.CRISP_WEBSITE_ID = "134be0e8-016b-4ea1-abee-fb26b48d7b60";
+  var s = document.createElement("script");
+  s.src = "https://client.crisp.chat/l.js";
+  s.async = 1;
+  document.getElementsByTagName("head")[0].appendChild(s);
+})();
+// ===== بالاتر بردن آیکون Crisp =====
+(function () {
+  function liftCrispButton() {
+    // حالت ۱: اگر آیکون مستقیم در DOM سایت است
+    var btn = document.querySelector('#crisp-chatbox > div > a') ||
+              document.querySelector('.crisp-client .cc-unoo') ||
+              document.querySelector('.crisp-client a[href*="crisp"]');
+    if (btn) {
+      btn.style.setProperty('bottom', '96px', 'important');
+      btn.style.setProperty('right', '16px', 'important');
+    }
+
+    // حالت ۲: اگر داخل iframe است، ارتفاع iframe را کم/جابه‌جا کن
+    var frame = document.querySelector('#crisp-chatbox iframe');
+    if (frame) {
+      frame.style.setProperty('bottom', '96px', 'important');
+    }
+  }
+
+  // اجرا در لود اولیه و هر بار که عناصر تغییر کردند
+  liftCrispButton();
+  var observer = new MutationObserver(function () {
+    liftCrispButton();
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  setTimeout(liftCrispButton, 1000);
+  setTimeout(liftCrispButton, 3000);
+})();
