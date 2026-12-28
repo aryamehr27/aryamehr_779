@@ -98,7 +98,7 @@ if (savedColor) {
       '<span>درباره ما</span></a>' +
       '<a href="contact.html" class="nav-item">' +
       '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"></path></svg>' +
-      '<span>تماس</span></a>';
+      '<span>ارتباطات</span></a>';
 
     var page = location.pathname.split('/').pop() || 'index.html';
     bottomNav.querySelectorAll('.nav-item').forEach(function (item) {
@@ -229,7 +229,7 @@ if (savedColor) {
     // ===== ۷. سیستم ترجمه =====
     var translations = {
       fa: {
-        home: 'صفحه اصلی', packages: 'پکیج‌ها', process: 'مراحل کار', about: 'درباره ما', contact: 'تماس',
+        home: 'صفحه اصلی', packages: 'پکیج‌ها', process: 'مراحل کار', about: 'درباره ما', contact: 'ارتباطات',
         brand: 'طراحی سایت آریامهر',
         slide1H: 'سایت موبایل‌محور، سریع و جذاب',
         slide1P: 'طراحی اختصاصی برای معرفی خدمات و جذب مشتری واقعی',
@@ -540,42 +540,4 @@ initPackagesAutoScroll();
     applyTheme(next);
   });
 })();
-})();
-// ===== چت آنلاین Crisp =====
-(function () {
-  window.$crisp = window.$crisp || [];
-  window.CRISP_WEBSITE_ID = "134be0e8-016b-4ea1-abee-fb26b48d7b60";
-  var s = document.createElement("script");
-  s.src = "https://client.crisp.chat/l.js";
-  s.async = 1;
-  document.getElementsByTagName("head")[0].appendChild(s);
-})();
-// ===== بالاتر بردن آیکون Crisp =====
-(function () {
-  function liftCrispButton() {
-    // حالت ۱: اگر آیکون مستقیم در DOM سایت است
-    var btn = document.querySelector('#crisp-chatbox > div > a') ||
-              document.querySelector('.crisp-client .cc-unoo') ||
-              document.querySelector('.crisp-client a[href*="crisp"]');
-    if (btn) {
-      btn.style.setProperty('bottom', '96px', 'important');
-      btn.style.setProperty('right', '16px', 'important');
-    }
-
-    // حالت ۲: اگر داخل iframe است، ارتفاع iframe را کم/جابه‌جا کن
-    var frame = document.querySelector('#crisp-chatbox iframe');
-    if (frame) {
-      frame.style.setProperty('bottom', '96px', 'important');
-    }
-  }
-
-  // اجرا در لود اولیه و هر بار که عناصر تغییر کردند
-  liftCrispButton();
-  var observer = new MutationObserver(function () {
-    liftCrispButton();
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
-
-  setTimeout(liftCrispButton, 1000);
-  setTimeout(liftCrispButton, 3000);
 })();
